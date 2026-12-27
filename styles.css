@@ -288,3 +288,28 @@ footer{background:var(--wash-blue);color:var(--muted);border-top:4px solid var(-
 .tool-ai .tool-ai-status{font-size:.79rem;color:var(--muted);margin:7px 0 0}
 .tool-ai-manual{width:100%;min-height:165px;margin-top:9px;padding:8px;font:400 .86rem/1.4 var(--sans);border:1px solid var(--line);border-radius:4px;color:var(--navy)}
 @media(max-width:720px){.tool-card>summary{padding:14px 15px;gap:10px}.tool-body{padding:13px 15px 18px}.tool-card>summary h3{font-size:1rem}.tool-card .fields{gap:12px}}
+
+/* Marketing Agent Blueprints: one compact onboarding panel and matching accordions. */
+.agent-start{background:var(--wash);border:1px solid #c5e5e2;border-radius:6px;margin:20px 0 23px;overflow:hidden}
+.agent-start>summary,.agent-grid .agent>summary{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;cursor:pointer;list-style:none;color:var(--teal-deep);font:700 1.02rem/1.4 var(--sans);border-left:3px solid transparent}
+.agent-start>summary::-webkit-details-marker,.agent-grid .agent>summary::-webkit-details-marker{display:none}
+.agent-start>summary::after,.agent-grid .agent>summary::after{content:"";width:9px;height:9px;flex:0 0 9px;border-right:2px solid var(--teal-deep);border-bottom:2px solid var(--teal-deep);transform:rotate(45deg);margin:0 3px 5px 0}
+.agent-start[open]>summary::after,.agent-grid .agent[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.agent-start>summary:hover,.agent-start[open]>summary{background:#e2f2f1;border-left-color:var(--teal)}
+.agent-start>summary:focus-visible,.agent-grid .agent>summary:focus-visible{outline-offset:-3px}
+.agent-start-body{display:grid;gap:17px;padding:17px 20px 19px;border-top:1px solid #c5e5e2}
+.agent-start-body h3{font:700 1rem/1.4 var(--sans);color:var(--subtitle-accent);margin:0 0 5px}
+.agent-start-body p,.agent-start-body ul,.agent-start-body ol{font:.95rem/1.55 var(--sans);margin:0}
+.agent-start-body ul,.agent-start-body ol{padding-left:21px}
+.agent-start-body li{padding-left:4px;margin:5px 0}
+.agent-start-body li::marker{color:var(--teal-deep);font-weight:700}
+.agent-start-body .agent-start-rule{border-top:1px solid #c5e5e2;padding-top:14px;color:var(--teal-deep);font-weight:700}
+.agent-grid{gap:10px}
+.agent-grid .agent{padding:0;border-top-width:1px;overflow:hidden}
+.agent-grid .agent>summary h3{font:700 1.06rem/1.4 var(--sans);color:var(--teal-deep);margin:0}
+.agent-grid .agent>summary:hover,.agent-grid .agent[open]>summary{background:var(--wash);border-left-color:var(--teal)}
+.agent-body{padding:16px 20px 21px}
+.agent-body .resource-crossref{margin:0 0 12px}
+.agent-body dl{margin:12px 0 18px}
+.agent-body ol{margin-bottom:0}
+@media(max-width:720px){.agent-start>summary,.agent-grid .agent>summary{padding:14px 15px;gap:10px}.agent-start-body,.agent-body{padding:13px 15px 18px}.agent-grid .agent>summary h3{font-size:1rem}}

@@ -189,12 +189,14 @@ footer{background:var(--wash-blue);color:var(--muted);border-top:4px solid var(-
  .pillars{break-inside:avoid}
 }
 
-/* Teal chapter names and warm, italic editorial subtitles. */
+/* Teal chapter names and clean, warm editorial subtitles. */
 :root{--chapter-accent:#007d82;--subtitle-accent:#b64830}
 .chapter-kicker{color:var(--chapter-accent);font:700 1.12rem/1.5 var(--sans);text-transform:none;letter-spacing:.005em;margin-bottom:15px}
 .contents a[href^="#chapter-"]{color:var(--chapter-accent);font-weight:700}
 .contents a[href^="#chapter-"]:hover{color:var(--teal-deep)}
-.story h2 em,.story-section[id^="chapter-"]>h2{color:var(--subtitle-accent);font-style:italic;font-weight:400}
+.story h2 em,.story-section[id^="chapter-"]>h2{color:var(--subtitle-accent);font-family:var(--sans);font-style:normal;font-weight:400;letter-spacing:-.015em;line-height:1.22}
+.story-section[id^="chapter-"]>h2{font-size:clamp(1.9rem,3.1vw,2.7rem)}
+.story h2 em{font-size:.82em}
 .contents a[href="#article"]{grid-column:1/-1;color:var(--teal-deep);font-weight:700}
 @media(max-width:720px){.chapter-kicker{font-size:1.02rem}}
 @media(max-width:520px){.contents{grid-template-columns:minmax(0,1fr)}.contents a[href^="#chapter-"]{font-size:.91rem;padding:9px 0}}

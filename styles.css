@@ -216,3 +216,28 @@ footer{background:var(--wash-blue);color:var(--muted);border-top:4px solid var(-
 .working-file p{margin:0 0 13px}
 .working-file .resource-result{margin-top:10px}
 .working-file .file-download{margin-top:3px;font-size:.86rem;padding:9px 15px}
+
+/* Quick access: the approved pale-teal two-by-two layout. */
+.quick-access-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:26px 0 34px}
+.quick-access-card{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:10px;background:var(--wash);border:1px solid var(--line);border-radius:8px;padding:22px 18px 18px;text-decoration:none;color:var(--navy);min-width:0}
+.quick-access-number{font:700 2rem/1.15 var(--sans);color:var(--teal-deep)}
+.quick-access-title{font:700 1.04rem/1.3 var(--sans);color:var(--navy)}
+.quick-access-caption{font:.92rem/1.4 var(--sans);color:var(--muted);margin-bottom:2px}
+.quick-access-cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:auto;border:1px solid #b8cfd0;border-radius:999px;padding:9px 11px;font:700 .9rem/1.3 var(--sans);color:var(--teal-deep)}
+.quick-access-card:hover{background:#e2f2f1;border-color:var(--teal-ink);color:var(--navy)}
+.quick-access-card:hover .quick-access-cta,.quick-access-card:focus-visible .quick-access-cta{background:var(--teal-deep);border-color:var(--teal-deep);color:white}
+/* Connect chapter actions to specific resources, and link resources back to chapters. */
+.action-resources{display:grid;gap:12px;margin-top:16px;padding-top:15px;border-top:1px solid var(--line)}
+.action-resource-row{display:grid;grid-template-columns:minmax(108px,24%) minmax(0,1fr);gap:7px 12px;align-items:start}
+.action-resource-type{font:700 .83rem/1.5 var(--sans);color:var(--teal-deep)}
+.action-resource-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px 15px}
+.action-resource-row li{font-size:.91rem;line-height:1.5}
+.action-resource-row a,.resource-crossref a{color:var(--teal-deep);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.action-resource-row a:hover,.resource-crossref a:hover{color:var(--navy)}
+.resource-crossref{display:block;color:var(--muted);font:400 .81rem/1.5 var(--sans);margin:8px 0 12px}
+.workflow-table .resource-crossref{font-size:.77rem;margin:5px 0 0;font-weight:400}
+.tool-card[id],.agent[id],.workflow-table tr[id]{scroll-margin-top:28px}
+.tool-card:target,.agent:target{border-color:var(--teal-ink);box-shadow:0 0 0 2px #83d8d04d}
+.workflow-table tr:target td{background:#dff2f0}
+@media(max-width:480px){.quick-access-grid{gap:9px}.quick-access-card{padding:14px 9px 11px;gap:7px}.quick-access-number{font-size:1.7rem}.quick-access-title{font-size:.9rem}.quick-access-caption{font-size:.79rem}.quick-access-cta{padding:8px 5px;font-size:.78rem}.action-resource-row{grid-template-columns:1fr;gap:3px}.action-resource-row ul{gap:4px 12px}}
+@media(max-width:340px){.quick-access-grid{grid-template-columns:1fr}}

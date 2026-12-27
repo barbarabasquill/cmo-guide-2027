@@ -248,3 +248,43 @@ footer{background:var(--wash-blue);color:var(--muted);border-top:4px solid var(-
 .workflow-table tr:target td{background:#dff2f0}
 @media(max-width:480px){.quick-access-grid{gap:9px}.quick-access-card{padding:14px 9px 11px;gap:7px}.quick-access-number{font-size:1.7rem}.quick-access-title{font-size:.9rem}.quick-access-caption{font-size:.79rem}.quick-access-cta{padding:8px 5px;font-size:.78rem}.action-resource-row{grid-template-columns:1fr;gap:3px}.action-resource-row ul{gap:4px 12px}}
 @media(max-width:340px){.quick-access-grid{grid-template-columns:1fr}}
+
+/* Interactive Marketing Toolkit: clean accordion, clear input labels and next steps. */
+.toolkit-heading{margin:0 0 8px;color:var(--navy)}
+.toolkit-subtitle{font:400 clamp(1.45rem,2.5vw,2.05rem)/1.24 var(--sans);color:var(--subtitle-accent);margin:0 0 23px}
+.toolkit-note{font-size:.95rem;color:var(--muted);padding:14px 16px;background:var(--wash-blue);border-radius:5px;border-left:3px solid var(--sky)}
+.tool-grid{gap:10px}
+.tool-card{padding:0;border-top-width:1px;overflow:hidden}
+.tool-card>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;list-style:none;min-height:55px;border-left:3px solid transparent}
+.tool-card>summary::-webkit-details-marker{display:none}
+.tool-card>summary h3{font:700 1.06rem/1.4 var(--sans);color:var(--teal-deep)}
+.tool-card>summary::after,.tool-ai>summary::after{content:"";width:9px;height:9px;flex:0 0 9px;border-right:2px solid var(--teal-deep);border-bottom:2px solid var(--teal-deep);transform:rotate(45deg);margin:0 3px 5px 0}
+.tool-card>summary:hover,.tool-card[open]>summary{background:var(--wash);border-left-color:var(--teal)}
+.tool-card[open]>summary::after,.tool-ai[open]>summary::after{transform:rotate(225deg);margin-top:5px}
+.tool-body{padding:16px 20px 21px}
+.tool-body .resource-crossref{margin:0 0 17px}
+.tool-purpose{display:grid;gap:12px;margin-bottom:20px}
+.tool-purpose h4,.tool-action h4{font:700 .98rem/1.35 var(--sans);color:var(--subtitle-accent);margin:0 0 5px}
+.tool-purpose p,.tool-entry p{font-size:.95rem;margin:0;line-height:1.55}
+.tool-entry{border-top:1px solid var(--line);padding-top:15px}
+.tool-entry h4{font:700 1rem/1.4 var(--sans);color:var(--teal-deep);margin:0 0 5px}
+.tool-card .fields{gap:15px 17px}
+.tool-card .field{gap:6px;line-height:1.35}
+.tool-field-label{font-size:.91rem;color:var(--navy);font-weight:700}
+.tool-field-hint{font:400 .82rem/1.42 var(--sans);color:var(--muted)}
+.tool-card .field input,.tool-card .field select,.tool-card .field textarea{font:400 .91rem/1.45 var(--sans);margin-top:auto;min-height:42px}
+.tool-card .field textarea{min-height:80px}
+.tool-action{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.tool-action ol{padding-left:21px;margin:8px 0 18px;line-height:1.5;font-size:.94rem}
+.tool-action li{padding-left:4px;margin:8px 0}
+.tool-action li::marker{color:var(--teal-deep);font-weight:700}
+.tool-ai{border:1px solid var(--line);border-radius:5px;background:var(--wash-blue);padding:0 13px 0;margin-top:12px}
+.tool-ai>summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;font:700 .91rem/1.4 var(--sans);color:var(--teal-deep);list-style:none}
+.tool-ai>summary::-webkit-details-marker{display:none}
+.tool-ai[open]{padding-bottom:12px}
+.tool-ai p{font-size:.88rem;line-height:1.5;margin:0 0 12px}
+.tool-ai-prompt{border-left:3px solid var(--teal);background:white;padding:11px 13px;font-size:.9rem;line-height:1.55;margin:8px 0 12px;overflow-wrap:anywhere}
+.tool-ai-copy:disabled{opacity:.5;cursor:not-allowed}
+.tool-ai .tool-ai-status{font-size:.79rem;color:var(--muted);margin:7px 0 0}
+.tool-ai-manual{width:100%;min-height:165px;margin-top:9px;padding:8px;font:400 .86rem/1.4 var(--sans);border:1px solid var(--line);border-radius:4px;color:var(--navy)}
+@media(max-width:720px){.tool-card>summary{padding:14px 15px;gap:10px}.tool-body{padding:13px 15px 18px}.tool-card>summary h3{font-size:1rem}.tool-card .fields{gap:12px}}

@@ -77,3 +77,26 @@ if (guideContents) {
   window.addEventListener('hashchange', scheduleGuideContents);
   scheduleGuideContents();
 }
+
+// Open deep-linked resources and reveal a workflow even if a previous filter hid it.
+function revealGuideResource() {
+  const id = location.hash.slice(1);
+  if (!/^(tool-[a-z]+|agent-\d+|workflow-\d+)$/.test(id)) return;
+  const resource = document.getElementById(id);
+  if (!resource) return;
+  if (resource.tagName === 'DETAILS') resource.open = true;
+  else if (resource.tagName === 'TR' && resource.hidden) {
+    const workflowFilter = document.getElementById('workflow-filter');
+    if (workflowFilter) {
+      workflowFilter.value = '';
+      workflowFilter.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+  }
+  requestAnimationFrame(() => resource.scrollIntoView({block:'start',inline:'nearest'}));
+}
+window.addEventListener('hashchange', revealGuideResource);
+document.addEventListener('click', event => {
+  const link = event.target.closest && event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) revealGuideResource();
+});
+revealGuideResource();

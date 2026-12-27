@@ -35,3 +35,45 @@ document.querySelectorAll('button[data-copy-target]').forEach(button=>{
   }
  });
 });
+
+// Keep the book-style navigation synchronized with the section in view.
+const guideContents = document.querySelector('.contents');
+if (guideContents) {
+  const guideItems = Array.from(guideContents.querySelectorAll('a[href^="#"]'))
+    .map(link => ({
+      link,
+      section: link.hash === '#article'
+        ? document.querySelector('.story .intro')
+        : document.getElementById(link.hash.slice(1))
+    })).filter(item => item.section);
+  let currentGuideItem = null, guideFrame = 0;
+  function syncGuideContents() {
+    guideFrame = 0;
+    if (!guideItems.length) return;
+    const readingLine = Math.min(160, window.innerHeight * .25);
+    let item = guideItems[0];
+    for (const candidate of guideItems) {
+      if (candidate.section.getBoundingClientRect().top <= readingLine) item = candidate;
+      else break;
+    }
+    if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8) {
+      item = guideItems[guideItems.length - 1];
+    }
+    if (item === currentGuideItem) return;
+    if (currentGuideItem) currentGuideItem.link.removeAttribute('aria-current');
+    item.link.setAttribute('aria-current', 'location');
+    currentGuideItem = item;
+    if (getComputedStyle(guideContents).position === 'sticky') {
+      const nav = guideContents.getBoundingClientRect(), row = item.link.getBoundingClientRect();
+      if (row.top < nav.top + 8) guideContents.scrollTop += row.top - nav.top - 8;
+      else if (row.bottom > nav.bottom - 8) guideContents.scrollTop += row.bottom - nav.bottom + 8;
+    }
+  }
+  function scheduleGuideContents() {
+    if (!guideFrame) guideFrame = requestAnimationFrame(syncGuideContents);
+  }
+  window.addEventListener('scroll', scheduleGuideContents, {passive:true});
+  window.addEventListener('resize', scheduleGuideContents, {passive:true});
+  window.addEventListener('hashchange', scheduleGuideContents);
+  scheduleGuideContents();
+}
